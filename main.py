@@ -28,14 +28,14 @@ ml = {}
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Load the model at startup
-    ml["model"] = joblib.load("model.joblib")
+    ml["model"] = joblib.load("model_2986.joblib")
     yield
     # Cleanup code can go here if needed
     ml.clear()
 
 
 
-app = FastAPI(title="Fliht Price API", lifespan=lifespan)
+app = FastAPI(title="API-ttharinnnn", lifespan=lifespan)
 
 class FlightInput(BaseModel):
     duration: float = Field(..., description="ชั่วโมงบิน (1-12)")
@@ -50,7 +50,9 @@ class FlightOutput(BaseModel):
 def home():
     return {"message": "Flight Price API is running!"}
 
-
+@app.get("/hello/{name}")
+def hello(name:str):
+    return {"message": f"Hello {name} from py_b!"}
 
 
 @app.get("/items/{item_id}")
@@ -63,6 +65,7 @@ def read_item(item_id: int, q: str | None = None, limit: int = 10):
 
 @app.post("/predict", response_model=FlightOutput)
 def predict_flight_price(input_data: FlightInput):
+
     # Prepare the input data for prediction
     features = [[input_data.duration, input_data.stops, input_data.days_left]]
     
